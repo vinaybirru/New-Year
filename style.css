@@ -549,8 +549,8 @@ body {
     bottom: 10px;   /* Move up or down */
     left: 10%;       /* Move left or right */
 
-    width: 200px;       /* Decrease width */
-    height: 180px;      /* Decrease height */
+    width: 210px;       /* Decrease width */
+    height: 200px;      /* Decrease height */
        
       
 
@@ -575,7 +575,7 @@ body {
 
 .memories-photo-button {
     display: block;
-    width: 150px;
+    width: 145px;
     height: 145px;
     object-fit: contain;
     cursor: pointer;
