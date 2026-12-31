@@ -1,0 +1,276 @@
+  <!DOCTYPE html>
+  <html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Year Rocket Launch | Coding Stella</title>
+    <meta name="description" content="Strike a match, light the fuse and send a friend a New Year rocket with their name in the sky.">
+    <meta name="theme-color" content="#08131f">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 1 24 13H8Z' fill='%23f7b52c'/%3E%3Cpath d='M10 13h12v13H10Z' fill='%23d63a25'/%3E%3Cpath d='M10 17h12v5H10Z' fill='%23fff1cf'/%3E%3Cpath d='M15 26h2v6h-2Z' fill='%23c99b5c'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&family=Shrikhand&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+
+    <main class="stage">
+
+      <!-- Stars and city -->
+      <canvas class="layer" id="sky"></canvas>
+
+      <header class="intro">
+        <h1 id="title">Light the first rocket of 2027</h1>
+        <p>Drag the match to the fuse</p>
+      </header>
+
+      <!-- Rocket, bottle, fuse and matchbox -->
+      <svg class="scene" id="scene" viewBox="100 0 390 560" preserveAspectRatio="xMidYMax meet">
+        <defs>
+          <linearGradient id="tubeShade">
+            <stop offset="0" stop-color="#000" stop-opacity=".32"/>
+            <stop offset=".3" stop-color="#fff" stop-opacity=".2"/>
+            <stop offset=".55" stop-color="#fff" stop-opacity="0"/>
+            <stop offset="1" stop-color="#000" stop-opacity=".38"/>
+          </linearGradient>
+
+          <linearGradient id="glass">
+            <stop offset="0" stop-color="#8fe0c8" stop-opacity=".5"/>
+            <stop offset=".25" stop-color="#5fb8a2" stop-opacity=".16"/>
+            <stop offset=".75" stop-color="#3f9584" stop-opacity=".2"/>
+            <stop offset="1" stop-color="#1c5a50" stop-opacity=".6"/>
+          </linearGradient>
+
+          <pattern id="stripes" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="12" height="12" fill="#fff1cf"/>
+            <rect width="6" height="12" fill="#1f8a80"/>
+          </pattern>
+
+          <!-- Shapes that are used more than once -->
+          <path id="bottleShape" d="M152 352 V408 C152 430 128 430 128 456 V510 Q128 523 141 523 H189 Q202 523 202 510 V456 C202 430 178 430 178 408 V352Z"/>
+          <path id="fusePath"
+            d="M173 338 C176 368 214 352 220 400 C226 448 206 516 256 518 C300 520 318 506 310 488
+              C302 472 278 480 284 498 C290 518 336 516 330 450"/>
+
+          <!-- The visible part of the fuse. JavaScript shortens this line. -->
+          <mask id="fuseMask" maskUnits="userSpaceOnUse" x="100" y="300" width="300" height="260">
+            <use id="fuseLeft" href="#fusePath" fill="none" stroke="#fff" stroke-width="14"/>
+          </mask>
+
+          <!-- Hides the part of the match that sits inside the box -->
+          <clipPath id="aboveBox">
+            <rect x="-2000" y="-2000" width="5000" height="2432"/>
+          </clipPath>
+        </defs>
+
+        <!-- Behind the rocket -->
+        <g class="ground">
+          <!-- Terrace and shadows -->
+          <rect x="-3000" y="498" width="6600" height="900" fill="#26343f"/>
+          <rect x="-3000" y="498" width="6600" height="38" fill="#3b4e5a"/>
+          <rect x="-3000" y="498" width="6600" height="2" fill="#6b8490"/>
+          <ellipse cx="170" cy="523" rx="58" ry="8" fill="#16222b" opacity=".6"/>
+          <ellipse cx="422" cy="524" rx="62" ry="7" fill="#16222b" opacity=".6"/>
+
+          <use class="bottle" href="#bottleShape" fill="#153c3a" opacity=".55"/>
+
+          <!-- Matchbox tray -->
+          <path d="M376 440 V418 H452 V440Z" fill="#8a5a2f"/>
+          <path d="M380 440 V422 H448 V440Z" fill="#3d2513"/>
+          <g fill="#e2b877">
+            <rect x="384" y="414" width="6" height="26"/>
+            <rect x="395" y="418" width="6" height="22"/>
+            <rect x="438" y="415" width="6" height="25"/>
+          </g>
+          <g fill="#c22a1b">
+            <ellipse cx="387" cy="412" rx="5" ry="7"/>
+            <ellipse cx="398" cy="416" rx="5" ry="7"/>
+            <ellipse cx="441" cy="413" rx="5" ry="7"/>
+          </g>
+        </g>
+
+        <!-- Rocket: 0,0 is the bottom centre of the paper tube -->
+        <g id="rocket" transform="translate(165 330)">
+          <!-- Fire, only seen during the launch -->
+          <g class="rocket-fire">
+            <g class="flicker">
+              <path d="M-12 6 C-22 40 -8 70 0 112 C8 70 22 40 12 6Z" fill="#ff7a1f"/>
+              <path d="M-7 6 C-13 30 -4 48 0 74 C4 48 13 30 7 6Z" fill="#ffe27a"/>
+            </g>
+          </g>
+          <!-- Wooden stick -->
+          <rect x="-3" y="-60" width="6" height="246" fill="#c99b5c"/>
+          <rect x="1" y="-60" width="2" height="246" fill="#8f6732"/>
+          <!-- Paper tube with label -->
+          <rect x="-13" y="0" width="26" height="8" fill="#5a2418"/>
+          <rect x="-24" y="-128" width="48" height="128" fill="#d63a25"/>
+          <rect x="-24" y="-34" width="48" height="24" fill="url(#stripes)"/>
+          <rect x="-24" y="-94" width="48" height="50" fill="#fff1cf"/>
+          <rect x="-24" y="-90" width="48" height="2" fill="#d63a25"/>
+          <rect x="-24" y="-50" width="48" height="2" fill="#d63a25"/>
+          <text class="rocket-year" id="rocketYear" x="0" y="-64" text-anchor="middle">2027</text>
+          <path d="M0 -122 l3 7 7.6 .6 -5.8 5 1.8 7.4 -6.6 -4 -6.6 4 1.8 -7.4 -5.8 -5 7.6 -.6Z" fill="#f7b52c"/>
+          <rect x="-24" y="-128" width="48" height="128" fill="url(#tubeShade)"/>
+          <!-- Cone -->
+          <path d="M-33 -125 L0 -188 L33 -125 Q0 -112 -33 -125Z" fill="#f7b52c"/>
+          <path d="M0 -188 L33 -125 Q18 -119 6 -118.7Z" fill="#c97f14"/>
+        </g>
+
+        <!-- In front of the rocket -->
+        <g class="ground">
+          <!-- Glass bottle -->
+          <g class="bottle">
+            <use href="#bottleShape" fill="url(#glass)" stroke="#a8e6d3" stroke-opacity=".55" stroke-width="1.5"/>
+            <rect x="148" y="348" width="34" height="11" rx="5" fill="#7fcbb6" fill-opacity=".75" stroke="#c6f3e6" stroke-opacity=".7"/>
+            <path d="M137 460 V504 M157 368 V404" stroke="#eafff8" stroke-opacity=".6" stroke-width="4" stroke-linecap="round"/>
+          </g>
+
+          <!-- Fuse: burnt line underneath, fresh rope on top -->
+          <use href="#fusePath" class="fuse-burnt"/>
+          <g mask="url(#fuseMask)">
+            <use href="#fusePath" class="fuse-rope"/>
+            <use href="#fusePath" class="fuse-twist"/>
+          </g>
+
+          <!-- Matchbox front -->
+          <path d="M456 432 L468 426 V516 L456 524Z" fill="#4a2a1c"/>
+          <rect x="372" y="432" width="84" height="92" fill="#d63a25"/>
+          <rect x="377" y="437" width="74" height="82" fill="none" stroke="#fff1cf" stroke-width="1.5"/>
+          <circle cx="414" cy="467" r="23" fill="#f7b52c"/>
+          <path d="M414 448 l5.6 12.6 13.7 1.2 -10.4 9 3.1 13.4 -12 -7.1 -12 7.1 3.1 -13.4 -10.4 -9 13.7 -1.2Z" fill="#fff1cf"/>
+          <text class="box-name" x="414" y="508" text-anchor="middle">Stella</text>
+
+          <!-- Hint arrow -->
+          <g class="hint">
+            <path d="M412 368 C388 338 346 356 334 426"/>
+            <path d="M325 416 L333 430 L344 419"/>
+          </g>
+
+          <!-- Match: 0,0 is where the fingers hold it -->
+          <g class="match" id="match" role="button" tabindex="0" aria-label="Match. Press Enter to light the fuse.">
+            <g id="matchClip" clip-path="url(#aboveBox)">
+              <g id="matchBody">
+                <g class="match-hop">
+                  <rect class="match-hit" x="-30" y="-94" width="60" height="132"/>
+                  <rect x="-3.5" y="-62" width="7" height="97" fill="#ecc88f"/>
+                  <rect x="1" y="-62" width="2.5" height="97" fill="#b98a4c"/>
+                  <rect class="match-char" x="-3.5" y="-62" width="7" height="22" fill="#2b1c14"/>
+                  <ellipse class="match-head" cx="0" cy="-67" rx="6.5" ry="9.5"/>
+                </g>
+              </g>
+            </g>
+          </g>
+
+          <g class="flame" id="flame">
+            <g class="flicker">
+              <path d="M0 -40 C10 -22 13 -12 9 -2 C6 6 -6 6 -9 -2 C-13 -12 -5 -20 0 -40Z" fill="#ff8a1f"/>
+              <path d="M0 -26 C6 -14 7 -8 5 -2 C3 3 -3 3 -5 -2 C-7 -8 -2 -14 0 -26Z" fill="#ffe27a"/>
+            </g>
+          </g>
+        </g>
+      </svg>
+
+      <!-- Sparks and smoke, then the glowing text -->
+      <canvas class="layer on-top" id="fx"></canvas>
+      <canvas class="layer on-top" id="text"></canvas>
+    <!-- transparent -->
+      <img
+    id="newYearBg"
+    src="images/newyear-transparent.png"
+    alt=""
+  class="new-year-bg"
+
+  
+  
+  />
+
+  </main>
+
+    <p class="sr-only" id="announce" aria-live="polite"></p>
+
+    <button class="sound" id="soundBtn" type="button" aria-label="Sound" aria-pressed="true">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z" fill="currentColor"/>
+        <path class="sound-on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>
+        <path class="sound-off" d="M16 9.5l5 5M21 9.5l-5 5"/>
+      </svg>
+    </button>
+
+    <!-- Appears after the greeting -->
+
+    <form class="share" id="share" inert>
+      <div>
+        <label for="friend">Send a rocket to</label>
+        <input id="friend" type="text" maxlength="20" placeholder="Friend's name" autocomplete="off">
+      </div>
+      <div>
+        <label for="sender">From</label>
+        <input id="sender" type="text" maxlength="20" placeholder="Your name" autocomplete="off">
+      </div>
+      <button class="copy" id="shareBtn" type="submit">Copy link</button>
+      <button class="again" id="againBtn" type="button">Launch again</button>
+    </form> 
+  
+
+   
+
+  <!-- Photo Button -->
+  <div id="messageSection" class="message-section">
+      <img
+          id="messageButton"
+          src="images/photo-button.png"
+          alt="Tap to open your special message"
+          class="message-photo-button"
+      >
+  </div>
+
+  <!-- Message Popup -->
+  <div id="messagePopup" class="message-popup">
+      <button id="closeMessage" class="close-message">✕</button>
+      <img src="images/message.png" alt="Special Message" class="message-image">
+  </div>
+
+  <div id="memoriesSection" class="memories-section">
+      <img
+            id="memoriesButton"
+        src="images/memories.png"
+        alt="Best Memories"
+        class="memories-photo-button"
+        role="button"
+        tabindex="0"
+      >
+  </div>
+
+  <!-- Memories Popup -->
+  <!-- Memories Gallery -->
+  <div id="memoriesPopup" class="memories-popup">
+
+      <div class="memories-gallery">
+
+          <button id="closeMemories" class="close-memories">
+              &times;
+          </button>
+
+          <h2>❤️ Our Beautiful Memories ❤️</h2>
+
+          <div class="photo-container">
+              <button id="prevPhoto" class="gallery-arrow">
+                  ❮
+              </button>
+
+              <img id="currentMemory"
+                  src="images/memory1.jpg"
+                  alt="Beautiful Memory">
+
+              <button id="nextPhoto" class="gallery-arrow">
+                  ❯
+              </button>
+          </div>
+
+          <p id="photoCounter">1 / 14</p>
+
+      </div>
+  </div>
+   <script src="script.js"></script>
+  </body>
+  </html>
