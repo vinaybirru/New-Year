@@ -496,8 +496,8 @@ body {
 }
 
 .message-image {
-    max-width: 95%;
-    max-height: 85vh;
+    max-width: 120%;
+    max-height: 115vh;
     width: auto;
     height: auto;
     object-fit: contain;
@@ -549,8 +549,8 @@ body {
     bottom: 10px;   /* Move up or down */
     left: 10%;       /* Move left or right */
 
-    width: 90px;       /* Decrease width */
-    height: 85px;      /* Decrease height */
+    width: 120px;       /* Decrease width */
+    height: 115px;      /* Decrease height */
        
       
 
