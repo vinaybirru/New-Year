@@ -474,7 +474,7 @@ function getLines(name) {
 
   return [
     { text: "Happy New Year,", color: COLORS.cream, scale: 1 },
-    { text: "Sunny!", color: COLORS.marigold, scale: 1 }
+    { text: "Chiki!", color: COLORS.marigold, scale: 1 }
   ];
 
   const wide = width > height * 1.1;
